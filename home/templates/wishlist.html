@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="wishlist-container">
+
+    <h2>❤️ My Wishlist</h2>
+    <p class="wishlist-subtitle">Your favourite products</p>
+
+    {% if wishlist_items %}
+
+    <div class="wishlist-grid">
+
+        {% for item in wishlist_items %}
+
+        <div class="wishlist-card">
+
+            <img src="{{ item.product.image.url }}"
+                 alt="{{ item.product.name }}">
+
+            <h3>{{ item.product.name }}</h3>
+
+            <h4>₹{{ item.product.discounted_price }}</h4>
+
+            {% if item.product.stock > 0 %}
+                <p class="stock">In Stock</p>
+            {% else %}
+                <p class="out-stock">Out of Stock</p>
+            {% endif %}
+
+            {% if item.product.stock > 0 and not item.product.is_expired %}
+                <a href="{% url 'add_to_cart' item.product.id %}"
+                   class="cart-btn">
+                    Add to Cart
+                </a>
+            {% endif %}
+
+            <form method="POST"
+                  action="{% url 'remove_from_wishlist' item.product.id %}">
+                {% csrf_token %}
+                <button type="submit" class="remove-btn">
+                    Remove ❤️
+                </button>
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-wishlist">
+        <h3>❤️ Your Wishlist is Empty!</h3>
+        <p>Save your favourite products here.</p>
+
+        <a href="{% url 'products' %}" class="explore-btn">
+            Explore Products
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

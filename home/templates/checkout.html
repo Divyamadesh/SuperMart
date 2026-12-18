@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+
+{% block title %}Checkout - SuperMart{% endblock %}
+
+{% block content %}
+
+<section class="checkout-section">
+
+    <h1>🛒 Secure Checkout</h1>
+    <p>Complete your delivery details</p>
+
+    <div class="checkout-box">
+
+        <h2>Delivery Information</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="Enter phone number"
+                   pattern="[0-9]{10}" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter email" required>
+
+            <label>Delivery Address</label>
+            <textarea name="address" placeholder="Enter your address" required></textarea>
+
+            <h3>🎁 Reward Points</h3>
+
+            <p>
+                Your available points:
+                <strong>{{ reward_profile.points }}</strong>
+            </p>
+
+            {% if reward_profile.points > 0 %}
+                <label>
+                    <input type="checkbox" name="use_points" value="yes">
+                    Use my reward points (1 point = ₹1 discount)
+                </label>
+            {% else %}
+                <p>You don't have reward points yet.</p>
+            {% endif %}
+
+            <hr>
+
+            <h3>🎁 Gift Card</h3>
+
+            <label>Gift Card Code</label>
+
+            <input
+                type="text"
+                name="gift_card_code"
+                placeholder="Enter your Gift Card Code"
+            >
+
+            <p>
+                Enter a valid Gift Card Code to get a discount.
+                Leave it empty if you don't want to use a Gift Card.
+            </p>
+
+            <hr>
+
+            <label>Payment Method</label>
+
+            <select name="payment_method" required>
+                <option value="">Select Payment Method</option>
+                <option value="COD">Cash on Delivery</option>
+                <option value="Online">Online Payment</option>
+            </select>
+
+            <button type="submit">Continue to Payment</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

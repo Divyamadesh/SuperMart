@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Products - SuperMart{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+
+<section class="products">
+
+    <h2>Our Products</h2>
+
+    <form method="GET" class="filter-box">
+
+        <h3>🔍 Filter Products</h3>
+
+        <div class="filter-row">
+
+            <div>
+                <label>Category</label>
+                <select name="category">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}
+                    <option value="{{ category.id }}"
+                    {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Brand</label>
+                <select name="brand">
+                    <option value="">All Brands</option>
+                    {% for brand in brands %}
+                    <option value="{{ brand }}"
+                    {% if selected_brand == brand %}selected{% endif %}>
+                        {{ brand }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Minimum Price</label>
+                <input type="number"
+                       name="min_price"
+                       placeholder="Enter Minimum Price"
+                       min="0"
+                       step="any"
+                       value="{{ min_price }}"
+                       autocomplete="off">
+            </div>
+
+            <div>
+                <label>Maximum Price</label>
+                <input type="number"
+                       name="max_price"
+                       placeholder="Enter Maximum Price"
+                       min="0"
+                       step="any"
+                       value="{{ max_price }}"
+                       autocomplete="off">
+            </div>
+
+            <div>
+                <label>Expiry Status</label>
+                <select name="expiry">
+                    <option value="">All Products</option>
+                    <option value="not_expired"
+                    {% if selected_expiry == 'not_expired' %}selected{% endif %}>
+                        Not Expired
+                    </option>
+                    <option value="expired"
+                    {% if selected_expiry == 'expired' %}selected{% endif %}>
+                        Expired
+                    </option>
+                </select>
+            </div>
+
+            <div>
+                <label>Availability</label>
+                <select name="availability">
+                    <option value="">All</option>
+                    <option value="in_stock"
+                    {% if selected_availability == 'in_stock' %}selected{% endif %}>
+                        In Stock
+                    </option>
+                    <option value="out_of_stock"
+                    {% if selected_availability == 'out_of_stock' %}selected{% endif %}>
+                        Out of Stock
+                    </option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="filter-buttons">
+            <button type="submit">Apply Filters</button>
+            <a href="{% url 'products' %}">Clear Filters</a>
+        </div>
+
+    </form>
+
+    <div class="product-container">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            <form method="POST"
+                  action="{% url 'add_to_wishlist' product.id %}"
+                  class="wishlist-form">
+                {% csrf_token %}
+
+                <button type="submit" class="wishlist-heart">
+                    {% if product.id in wishlist_ids %}
+                        ❤️
+                    {% else %}
+                        🤍
+                    {% endif %}
+                </button>
+            </form>
+
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% endif %}
+
+            <h3>{{ product.name }}</h3>
+
+            {% if product.is_expired %}
+
+                <p style="color:red;">Expired - Not Available</p>
+
+            {% elif product.stock <= 0 %}
+
+                <p style="color:red;">Out of Stock</p>
+
+                {% if product.restock_message %}
+                <p style="color:green;">{{ product.restock_message }}</p>
+                {% endif %}
+
+                <p>Stock: {{ product.stock }}</p>
+
+            {% else %}
+
+                {% if product.discount_percentage > 0 %}
+
+                    <span class="discount">
+                        {{ product.discount_percentage }}% OFF
+                    </span>
+
+                    <p><del>₹{{ product.price }}</del></p>
+
+                    <h3 class="discount-price">
+                        ₹{{ product.discounted_price }}
+                    </h3>
+
+                    <p class="expiry">
+                        Only {{ product.days_left }} days left!
+                    </p>
+
+                {% else %}
+
+                    <p>Price: ₹{{ product.price }}</p>
+
+                    {% if product.days_left != None %}
+                    <p>{{ product.days_left }} days left</p>
+                    {% endif %}
+
+                {% endif %}
+
+                <p>Stock: {{ product.stock }}</p>
+
+                <form method="POST"
+                      action="{% url 'add_to_cart' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="cart-btn">
+                        🛒 Add to Cart
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <p>No products found!</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

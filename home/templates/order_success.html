@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Success - SuperMart{% endblock %}
+
+{% block content %}
+
+<section class="success-container">
+
+    <div class="success-card">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Order Placed Successfully!</h2>
+
+        <p>Thank you for shopping with SuperMart ❤️</p>
+
+        <div class="order-details">
+
+            <h3>Order Details</h3>
+
+            <p><strong>Order ID:</strong> {{ order.id }}</p>
+
+            <p><strong>Name:</strong> {{ order.name }}</p>
+
+            <p><strong>Email:</strong> {{ order.email }}</p>
+
+            <p><strong>Phone:</strong> {{ order.phone }}</p>
+
+            <p><strong>Total Amount:</strong> ₹{{ order.total_amount }}</p>
+
+            <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+
+            <p>
+                <strong>Payment Status:</strong>
+                {{ order.payment_status }}
+            </p>
+
+            <p>
+                <strong>Order Date:</strong>
+                {{ order.order_date|date:"d-m-Y H:i" }}
+            </p>
+
+        </div>
+
+        <div class="reward-message">
+            <h3>🎁 SuperMart Reward Points</h3>
+
+            {% if order.payment_status == "Paid" or order.payment_method == "COD" %}
+                <p>You earned <strong>{{ earned_points }}</strong> reward points!</p>
+                <p>Your total available points: <strong>{{ reward_profile.points }}</strong></p>
+                <p>1 point = ₹1 discount on your next order.</p>
+            {% else %}
+                <p>Reward points will be credited after successful payment.</p>
+            {% endif %}
+        </div>
+
+        {% if order.payment_status == "Paid" %}
+
+            <a href="{% url 'download_invoice' order.id %}"
+               class="invoice-btn">
+                📄 Download PDF Invoice
+            </a>
+
+        {% else %}
+
+            <p class="pending-message">
+                Your invoice will be available after successful payment.
+            </p>
+
+        {% endif %}
+
+        <div class="success-buttons">
+
+            <a href="{% url 'products' %}">
+                Continue Shopping
+            </a>
+
+            <a href="{% url 'home' %}">
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

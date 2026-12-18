@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="signup-container">
+    <div class="signup-card">
+
+        <h2>Create Account</h2>
+        <p>Join SuperMart Today!</p>
+
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="username"
+                   placeholder="Enter Username" required>
+
+            <input type="email" name="email"
+                   placeholder="Enter Email" required>
+
+            <input type="password" name="password"
+                   placeholder="Enter Password" required>
+
+            <input type="password" name="confirm_password"
+                   placeholder="Confirm Password" required>
+
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <p>Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

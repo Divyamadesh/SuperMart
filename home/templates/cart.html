@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart - SuperMart{% endblock %}
+
+{% block content %}
+
+<section class="cart-section">
+
+    <div class="cart-heading">
+        <h1>🛒 My Shopping Cart</h1>
+        <p>Your favourite products are waiting for you!</p>
+    </div>
+
+    <div class="cart-layout">
+
+        <!-- LEFT SIDE PRODUCTS -->
+
+        <div class="cart-products">
+
+            {% for item in cart_items %}
+
+            <div class="cart-card">
+
+                <div class="cart-product-image">
+                    {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}"
+                         alt="{{ item.product.name }}">
+                    {% endif %}
+                </div>
+
+                <div class="cart-product-details">
+
+                    <h3>{{ item.product.name }}</h3>
+
+                    
+<div class="cart-price">
+
+    {% if item.product.discount_percentage > 0 %}
+
+        <del>₹{{ item.product.price }}</del>
+
+        <h3 style="color:green;">
+            ₹{{ item.product.discounted_price }}
+        </h3>
+
+        <span style="color:red;">
+            {{ item.product.discount_percentage }}% OFF
+        </span>
+
+    {% else %}
+
+        <h3>₹{{ item.product.price }}</h3>
+
+    {% endif %}
+
+</div>
+                    <p class="cart-stock">
+                        Quantity: {{ item.quantity }}
+                    </p>
+
+                </div>
+
+                <div class="cart-quantity">
+                    <span>Qty</span>
+                    <strong>{{ item.quantity }}</strong>
+                </div>
+                <!-- REMOVE BUTTON -->
+                <div class="cart-remove">
+                    <form action="{% url 'remove_from_cart' item.id %}" method="POST">
+                        {% csrf_token %}
+                        <button type="submit" class="remove-btn">
+                            ✖ Remove
+                        </button>
+                    </form>
+                </div>
+
+                <div class="cart-subtotal">
+                    <span>Subtotal</span>
+                    <h3>₹{{ item.subtotal }}</h3>
+                </div>
+
+            </div>
+
+
+            {% empty %}
+
+            <div class="empty-cart">
+                <div class="empty-icon">🛒</div>
+                <h2>Your Cart is Empty!</h2>
+                <p>You haven't added any products yet.</p>
+
+                <a href="{% url 'products' %}">
+                    Start Shopping
+                </a>
+            </div>
+
+            {% endfor %}
+
+            {% if cart_items %}
+            <div class="shopping-note">
+                <span>🛍️</span>
+                <h3>Happy Shopping!</h3>
+                <p>Thank you for choosing SuperMart.</p>
+            </div>
+            {% endif %}
+
+        </div>
+
+        <!-- RIGHT SIDE ORDER SUMMARY -->
+
+        {% if cart_items %}
+
+        <div class="order-summary">
+
+            <div class="summary-heading">
+                <h2>📋 Order Summary</h2>
+            </div>
+
+            <div class="summary-content">
+
+                <div class="summary-row">
+                    <span>Total Products</span>
+                    <strong>{{ cart_items|length }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery Charges</span>
+                    <strong class="free">FREE</strong>
+                </div>
+
+                <hr>
+
+                <div class="grand-total">
+                    <span>Grand Total</span>
+                    <h2>₹{{ total }}</h2>
+                </div>
+                <a href="{% url 'checkout' %}"              class="checkout-btn">
+                🛒 Proceed to Order →
+                </a>
+
+                <!-- <button class="checkout-btn" type="button">
+                    🛒 Proceed to Checkout →
+                </button> -->
+
+                <a href="{% url 'products' %}"
+                   class="continue-btn">
+                    ← Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

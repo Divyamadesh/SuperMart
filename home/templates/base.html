@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <title>SuperMart</title>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+
+        <div class="logo">
+            🛒 Super<span>Mart</span>
+        </div>
+
+        <div class="img">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'products' %}">Products</a>
+                <a href="{% url 'contact' %}">Contact</a>
+                <a href="{% url 'cart' %}">Cart</a>
+
+
+                <span class="welcome">
+                    <!-- Welcome, {{ user.username }} -->
+                </span>
+
+                <div class="nav-actions">
+
+                    <form method="POST"
+                          action="{% url 'logout' %}"
+                          class="logout-form">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="logout-btn">
+                            Logout
+                        </button>
+
+                    </form>
+
+                    <a href="{% url 'signup' %}" class="signup-nav">
+                        Signup
+                    </a>
+
+                </div>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}" class="signup-nav">
+                    Signup
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 SuperMart. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

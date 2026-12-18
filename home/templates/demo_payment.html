@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Demo Payment - SuperMart{% endblock %}
+
+{% block content %}
+
+<div style="text-align:center; padding:50px;">
+
+    <h1>💳 SuperMart Demo Payment</h1>
+
+    <h2>Amount: ₹{{ order.total_amount }}</h2>
+
+    <p>This is a online payment. No real money will be deducted.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit"
+                style="padding:12px 30px; background:green;
+                color:white; border:none; border-radius:8px;">
+            Pay ₹{{ order.total_amount }}
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

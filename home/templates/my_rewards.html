@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}My Rewards - SuperMart{% endblock %}
+
+{% block content %}
+
+<section class="rewards-section">
+
+    <h1>🎁 My Rewards</h1>
+    <p>Earn points every time you shop!</p>
+
+    <div class="rewards-card">
+        <h2>Your Available Points</h2>
+        <h1>{{ reward_profile.points }}</h1>
+        <p>1 Point = ₹1</p>
+    </div>
+
+    <div class="rewards-history">
+
+        <h2>Reward History</h2>
+
+        {% if reward_history %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Points</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in reward_history %}
+                <tr>
+                    <td>{{ item.points }}</td>
+                    <td>{{ item.transaction_type }}</td>
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.created_at|date:"d-m-Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <p>No reward history available.</p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}
