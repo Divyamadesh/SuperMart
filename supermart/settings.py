@@ -135,7 +135,31 @@ STATICFILES_DIRS = [
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
 import os
+import dj_database_url
+SECRET_KEY = os.environ.get("SECRET_KEY",
+"dev-only-key")
+DEBUG = os.environ.get("DEBUG", "False") =="True"
+ALLOWED_HOSTS = []
+RENDER_HOST =os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+if RENDER_HOST:ALLOWED_HOSTS.append(RENDER_HOST)
+if DEBUG:ALLOWED_HOSTS += ["localhost", "127.0.0.1"]
+MIDDLEWARE = [
+"django.middleware.security.SecurityMiddleware"
+"whitenoise.middleware.WhiteNoiseMiddleware",
+# right after SecurityMiddleware
+# ...rest of your middleware
+]
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STORAGES = {
+"staticfiles": {"BACKEND":"whitenoise.storage.CompressedManifestStaticFilesStorage"}, }
+DATABASES = {
+"default": dj_database_url.config(
+default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+conn_max_age=600,)
+}
 
 RAZORPAY_KEY_ID = os.environ.get(
     'RAZORPAY_KEY_ID',
